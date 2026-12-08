@@ -1,0 +1,23 @@
+{
+  "_comment": "cards 範本：插畫動態圖卡。沿用原片底紋（用 clear+patch 清出乾淨的底），重用原片切出的人物/道具，搭配標籤與箭頭。<...> 是佔位符；座標從格線圖讀。",
+  "base_dir": "analysis",
+  "style": {"family": "cards", "font": "bold", "label_pos": "tl",
+            "colors": {"bg": "<底紋主色>", "main": "<原片字色>", "accent": "<原片主色>", "warn": "<原片紅色標籤>"}},
+  "scenes": [
+    {"background": {"type": "image", "src": "last_frame.jpg"},
+     "beats": [
+       {"say": "<在提問當下的畫面上重述問題>",
+        "add": [{"id": "tag", "type": "text", "text": "<問題關鍵句>", "x": 0.7, "y": 0.15, "anchor": "mm", "size": 32, "color": "#ffffff", "box": "warn", "pad": 10}]}
+     ]},
+    {"background": {"type": "image", "src": "<只有底紋的原片畫面；找不到空白畫面時，用 last_frame.jpg 加 clear+patch 清出內容區>",
+                    "clear": [{"box": [0.0, 0.1, 1.0, 0.8], "patch": ["<乾淨底紋 x0>", "<x1>"], "_note": "橫線紙等規則底紋用兩個值（只給 x 範圍）；方格或點點才用四個值"}]},
+     "beats": [
+       {"say": "<具體例子>",
+        "add": [{"id": "obj", "type": "image", "src": "<原片畫面>", "crop": ["<x0>", "<y0>", "<x1>", "<y1>"], "x": 0.25, "y": 0.45, "w": 0.25, "anim": "pop"},
+                {"id": "lab", "type": "text", "text": "<標籤>", "x": 0.25, "y": 0.72, "anchor": "mm", "size": 28, "color": "main"}]},
+       {"say": "<推導或對比>",
+        "add": [{"id": "ar", "type": "arrow", "points": [[0.4, 0.45], [0.6, 0.45]], "color": "main", "width": 4},
+                {"id": "res", "type": "text", "text": "<結論>", "x": 0.75, "y": 0.45, "anchor": "mm", "size": 30, "color": "#ffffff", "box": "warn", "pad": 10}]}
+     ]}
+  ]
+}

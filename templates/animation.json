@@ -1,0 +1,26 @@
+{
+  "_comment": "animation 範本：角色劇。學生角色（第二個聲音，見 ref.json 的 other_voices）提問，老師角色解說；角色與場景取自原片畫面。<...> 是佔位符。",
+  "base_dir": "analysis",
+  "style": {"family": "animation", "font": "bold", "label_pos": "tl",
+            "colors": {"main": "<原片字色>", "accent": "<原片主色>", "warn": "<原片強調色>"}},
+  "voices": {
+    "teacher": {"ref": "analysis/ref/ref_main.wav", "text": "<ref.json 的 text>"},
+    "student": {"ref": "analysis/ref/speaker_<k>.wav", "text": "<other_voices 裡對應的 text>"}
+  },
+  "scenes": [
+    {"background": {"type": "image", "src": "<兩個角色同框的畫面，例如 at/t0118.0.jpg>"}, "label_pos": "tl",
+     "beats": [
+       {"voice": "student", "say": "<學生角色用自己的話提問>",
+        "add": [{"id": "bub", "type": "text", "text": "<提問重點>", "x": 0.7, "y": 0.2, "anchor": "mm", "size": 28, "color": "main", "box": "#ffffff", "border": "accent", "pad": 12}]},
+       {"voice": "teacher", "say": "<老師角色接住問題>", "remove": ["bub"]}
+     ]},
+    {"background": {"type": "image", "src": "<示意用的原片畫面>"},
+     "beats": [
+       {"voice": "teacher", "say": "<用原片出現過的例子說明>",
+        "add": [{"id": "c", "type": "circle", "box": ["<x0>", "<y0>", "<x1>", "<y1>"], "color": "warn", "width": 4},
+                {"id": "t", "type": "text", "text": "<標註>", "x": 0.75, "y": 0.3, "anchor": "mm", "size": 30, "color": "accent", "box": "#ffffff", "pad": 10}]},
+       {"voice": "student", "say": "<學生角色恍然大悟，用自己的話說出正確觀念>"},
+       {"voice": "teacher", "say": "<總結，並銜接回原課程>"}
+     ]}
+  ]
+}

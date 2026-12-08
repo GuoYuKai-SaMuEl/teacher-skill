@@ -1,0 +1,25 @@
+{
+  "_comment": "slides 範本：沿用原片投影片版型，先在原內容上標註，再清空內文區重新講解。<...> 是佔位符；座標從 last_frame_grid.jpg 讀。",
+  "base_dir": "analysis",
+  "attribution": "原課程：<出處>",
+  "style": {"family": "slides", "font": "sans", "label_pos": "tl",
+            "colors": {"bg": "<版面底色>", "main": "<內文字色>", "accent": "<原片強調色>", "warn": "#d64541", "hand": "<原片螢光筆色>"}},
+  "scenes": [
+    {"background": {"type": "image", "src": "last_frame.jpg", "clear": [["<空白區 x0>", "<y0>", "<x1>", "<y1>", "<版面底色>"]]},
+     "beats": [
+       {"say": "<重述提問，同時圈出原投影片上相關的部分>",
+        "add": [{"id": "c1", "type": "circle", "box": ["<x0>", "<y0>", "<x1>", "<y1>"], "color": "warn", "width": 4}]},
+       {"say": "<在空白區示範學生的做法會得到什麼>",
+        "add": [{"id": "w", "type": "math", "tex": "<錯誤做法>", "x": 0.18, "y": 0.72, "anchor": "lm", "size": 32, "color": "warn"}]}
+     ]},
+    {"background": {"type": "image", "src": "last_frame.jpg", "clear": [["<內文區 x0>", "<y0>", "<x1>", "<y1>", "<版面底色>"]]},
+     "beats": [
+       {"say": "<回到定義>",
+        "add": [{"id": "d1", "type": "math", "tex": "<定義式>", "x": 0.17, "y": 0.45, "anchor": "lm", "size": 30, "color": "main"}]},
+       {"say": "<推導>",
+        "add": [{"id": "d2", "type": "math", "tex": "<推導>", "x": 0.17, "y": 0.62, "anchor": "lm", "size": 30, "color": "main"}]},
+       {"say": "<結論＋銜接回原課程>",
+        "add": [{"id": "r", "type": "text", "text": "<結論>", "x": 0.17, "y": 0.74, "anchor": "lm", "size": 32, "color": "main", "font": "bold", "box": "hand", "pad": 10}]}
+     ]}
+  ]
+}

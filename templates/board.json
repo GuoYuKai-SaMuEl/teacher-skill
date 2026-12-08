@@ -1,0 +1,28 @@
+{
+  "_comment": "board 範本（內容放在 y ≤ 0.78，底部是字幕區）：在提問當下的板書上接著寫。<...> 是佔位符，全部換成這一題的內容；座標從 last_frame_grid.jpg 讀。",
+  "base_dir": "analysis",
+  "attribution": "原課程：<出處，見 case.json 的 attribution>",
+  "style": {"family": "board", "font": "hand", "label_pos": "tr",
+            "colors": {"bg": "<板子底色>", "main": "<原片印刷字色>", "hand": "<原片主要筆色>", "accent": "<原片第二筆色>", "warn": "#ff6f6f"}},
+  "scenes": [
+    {"background": {"type": "image", "src": "last_frame.jpg", "clear": [[0.0, 0.52, 1.0, 1.0, "<板子底色>"]]},
+     "beats": [
+       {"say": "<用學生的話重述提問>",
+        "add": [{"id": "q", "type": "math", "tex": "<學生的想法，例如 a+b \\overset{?}{=} c>", "x": 0.05, "y": 0.6, "anchor": "lm", "size": 40, "color": "hand"}]},
+       {"say": "<用簡單例子檢驗>",
+        "add": [{"id": "e1", "type": "math", "tex": "<例子>", "x": 0.05, "y": 0.74, "anchor": "lm", "size": 40, "color": "accent"}]},
+       {"say": "<指出矛盾>",
+        "add": [{"id": "x1", "type": "strike", "box": [0.04, 0.54, 0.5, 0.66], "color": "warn"}]}
+     ]},
+    {"background": {"type": "image", "src": "last_frame.jpg", "clear": [[0.0, 0.52, 1.0, 1.0, "<板子底色>"]]},
+     "beats": [
+       {"say": "<正確觀念第一步>",
+        "add": [{"id": "s1", "type": "math", "tex": "<推導第一行>", "x": 0.05, "y": 0.6, "anchor": "lm", "size": 40, "color": "hand"}]},
+       {"say": "<套回題目>",
+        "add": [{"id": "s2", "type": "math", "tex": "<推導第二行>", "x": 0.05, "y": 0.74, "anchor": "lm", "size": 40, "color": "hand"},
+                {"id": "hl", "type": "highlight", "box": [0.04, 0.68, 0.6, 0.78], "color": "hand", "alpha": 0.2}]},
+       {"say": "<一句話總結規則，然後銜接回原課程>",
+        "add": [{"id": "rule", "type": "text", "text": "<規則>", "x": 0.62, "y": 0.74, "anchor": "lm", "size": 36, "color": "warn"}]}
+     ]}
+  ]
+}
